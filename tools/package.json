@@ -1,0 +1,12 @@
+{
+  "name": "xananode-mobile-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate-workspace": "node ./validate-mobile-workspace.mjs"
+  },
+  "dependencies": {
+    "@xananode/core": "file:../../XanaNode-Core-SDK",
+    "@xananode/workspace": "file:../../XanaNode-Workspace"
+  }
+}
