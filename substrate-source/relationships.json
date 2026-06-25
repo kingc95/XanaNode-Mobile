@@ -6,7 +6,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "documents",
       "summary": "The repository documents and carries the Mobile project.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/mobile-project-implements-workspace",
@@ -14,7 +14,7 @@
       "target": "xananode.workspace:project/xananode-workspace",
       "type": "implements",
       "summary": "Mobile follows the Workspace/Core substrate contract so captured knowledge can federate cleanly back into the wider stack.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/mobile-app-supports-mobile-project",
@@ -22,7 +22,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "The Android app is the human-facing capture and intake surface of XanaNode Mobile.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-artifact",
@@ -30,7 +30,7 @@
       "target": "xananode.mobile:source/artifact-artifact",
       "type": "contains",
       "summary": "The Mobile repository contains .gitignore.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-build-gradle",
@@ -38,7 +38,7 @@
       "target": "xananode.mobile:source/artifact-app-build-gradle",
       "type": "contains",
       "summary": "The Mobile repository contains app/build.gradle.kts.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-androidmanifest",
@@ -46,7 +46,7 @@
       "target": "xananode.mobile:source/artifact-app-src-main-androidmanifest",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/AndroidManifest.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-androidmanifest-supports-mobile-project",
@@ -54,7 +54,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / AndroidManifest supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-java-com-xananode-mobile-mainactivity",
@@ -62,7 +62,7 @@
       "target": "xananode.mobile:source/artifact-app-src-main-java-com-xananode-mobile-mainactivity",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/java/com/xananode/mobile/MainActivity.kt.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-java-com-xananode-mobile-mainactivity-supports-mobile-project",
@@ -70,7 +70,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Java / Com / Xananode / Mobile / MainActivity supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-java-com-xananode-mobile-protocolinterop",
@@ -78,7 +78,7 @@
       "target": "xananode.mobile:source/artifact-app-src-main-java-com-xananode-mobile-protocolinterop",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/java/com/xananode/mobile/ProtocolInterop.kt.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-java-com-xananode-mobile-protocolinterop-supports-mobile-project",
@@ -86,7 +86,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Java / Com / Xananode / Mobile / ProtocolInterop supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-java-com-xananode-mobile-protocolregistry",
@@ -94,7 +94,7 @@
       "target": "xananode.mobile:source/artifact-app-src-main-java-com-xananode-mobile-protocolregistry",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/java/com/xananode/mobile/ProtocolRegistry.kt.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-java-com-xananode-mobile-protocolregistry-supports-mobile-project",
@@ -102,7 +102,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Java / Com / Xananode / Mobile / ProtocolRegistry supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-java-com-xananode-mobile-substraterepository",
@@ -110,7 +110,7 @@
       "target": "xananode.mobile:source/artifact-app-src-main-java-com-xananode-mobile-substraterepository",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/java/com/xananode/mobile/SubstrateRepository.kt.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-java-com-xananode-mobile-substraterepository-supports-mobile-project",
@@ -118,7 +118,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Java / Com / Xananode / Mobile / SubstrateRepository supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-drawable-ic-launcher-foreground",
@@ -126,7 +126,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-drawable-ic-launcher-foreground",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/drawable/ic_launcher_foreground.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-drawable-ic-launcher-foreground-supports-mobile-project",
@@ -134,7 +134,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Drawable / Ic Launcher Foreground supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-drawable-xananode-launcher",
@@ -142,7 +142,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-drawable-xananode-launcher",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/drawable/xananode_launcher.png.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-drawable-xananode-launcher-supports-mobile-project",
@@ -150,7 +150,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Drawable / Xananode Launcher supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-mipmap-anydpi-v26-ic-launcher-round",
@@ -158,7 +158,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-mipmap-anydpi-v26-ic-launcher-round",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-mipmap-anydpi-v26-ic-launcher-round-supports-mobile-project",
@@ -166,7 +166,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Mipmap Anydpi V26 / Ic Launcher Round supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-mipmap-anydpi-v26-ic-launcher",
@@ -174,7 +174,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-mipmap-anydpi-v26-ic-launcher",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-mipmap-anydpi-v26-ic-launcher-supports-mobile-project",
@@ -182,7 +182,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Mipmap Anydpi V26 / Ic Launcher supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-values-colors",
@@ -190,7 +190,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-values-colors",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/values/colors.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-values-colors-supports-mobile-project",
@@ -198,7 +198,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Values / Colors supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-values-themes",
@@ -206,7 +206,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-values-themes",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/values/themes.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-values-themes-supports-mobile-project",
@@ -214,7 +214,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Values / Themes supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-app-src-main-res-xml-file-paths",
@@ -222,7 +222,7 @@
       "target": "xananode.mobile:media/artifact-app-src-main-res-xml-file-paths",
       "type": "contains",
       "summary": "The Mobile repository contains app/src/main/res/xml/file_paths.xml.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/app-src-main-res-xml-file-paths-supports-mobile-project",
@@ -230,7 +230,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "App / Src / Main / Res / Xml / File Paths supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-build-gradle",
@@ -238,7 +238,7 @@
       "target": "xananode.mobile:source/artifact-build-gradle",
       "type": "contains",
       "summary": "The Mobile repository contains build.gradle.kts.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-gradle",
@@ -246,7 +246,7 @@
       "target": "xananode.mobile:source/artifact-gradle",
       "type": "contains",
       "summary": "The Mobile repository contains gradle.properties.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-readme",
@@ -254,7 +254,7 @@
       "target": "xananode.mobile:source/artifact-readme",
       "type": "contains",
       "summary": "The Mobile repository contains README.md.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-settings-gradle",
@@ -262,7 +262,7 @@
       "target": "xananode.mobile:source/artifact-settings-gradle",
       "type": "contains",
       "summary": "The Mobile repository contains settings.gradle.kts.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-tools-build-substrate-source",
@@ -270,7 +270,7 @@
       "target": "xananode.mobile:source/artifact-tools-build-substrate-source",
       "type": "contains",
       "summary": "The Mobile repository contains tools/build-substrate-source.mjs.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/tools-build-substrate-source-supports-mobile-project",
@@ -278,7 +278,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "Tools / Build Substrate Source supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-tools-export-mobile-stack-assets",
@@ -286,7 +286,7 @@
       "target": "xananode.mobile:source/artifact-tools-export-mobile-stack-assets",
       "type": "contains",
       "summary": "The Mobile repository contains tools/export-mobile-stack-assets.mjs.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/tools-export-mobile-stack-assets-supports-mobile-project",
@@ -294,7 +294,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "Tools / Export Mobile Stack Assets supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-tools-package",
@@ -302,7 +302,7 @@
       "target": "xananode.mobile:source/artifact-tools-package",
       "type": "contains",
       "summary": "The Mobile repository contains tools/package.json.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/tools-package-supports-mobile-project",
@@ -310,7 +310,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "Tools / Package supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/repository-contains-tools-validate-mobile-workspace",
@@ -318,7 +318,7 @@
       "target": "xananode.mobile:source/artifact-tools-validate-mobile-workspace",
       "type": "contains",
       "summary": "The Mobile repository contains tools/validate-mobile-workspace.mjs.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     },
     {
       "id": "xananode.mobile:rel/tools-validate-mobile-workspace-supports-mobile-project",
@@ -326,7 +326,7 @@
       "target": "xananode.mobile:project/xananode-mobile",
       "type": "supports",
       "summary": "Tools / Validate Mobile Workspace supports the Mobile implementation.",
-      "asserted_at": "2026-06-25T14:22:34.827Z"
+      "asserted_at": "2026-06-25T14:24:42.948Z"
     }
   ]
 }
