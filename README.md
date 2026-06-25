@@ -10,6 +10,30 @@ XanaNode is a protocol for independently authored knowledge substrates that pres
 
 This repo is no longer just a shell. The app now creates and edits real local substrate folders, opens portable `.substrate` archives plus Core bundle files, preserves whether a substrate is JSON-authored or Markdown-authored when saving nodes, and exports portable `.substrate` archives alongside bundle JSON variants using the same protocol shapes used across the stack.
 
+## Repository substrate source
+
+This repository now also emits its own explicit `substrate-source/` folder. That generated substrate treats Mobile itself as a first-class XanaNode substrate so higher layers can federate with the Mobile repo instead of re-deriving Mobile facts ad hoc.
+
+From `XanaNode-Master/`:
+
+```bash
+npm run mobile:build-substrate-source
+```
+
+From this repository directly:
+
+```bash
+node tools/build-substrate-source.mjs
+```
+
+That writes:
+
+- `substrate-source/substrate.json`
+- `substrate-source/nodes.json`
+- `substrate-source/relationships.json`
+- `substrate-source/nodes/*.json`
+- preserved raw repository artifacts under `substrate-source/assets/raw/repository/`
+
 ## What the app does now
 
 - creates local-first substrate workspaces inside app storage
@@ -64,6 +88,8 @@ npm run validate-workspace -- ../some-mobile-workspace
 ```
 
 That script opens the workspace with `@xananode/workspace`, builds artifacts, and exports a portable `.substrate` using the same stack the desktop tools use.
+
+On Windows, the validator now prefers the packaged `xananode-workspace.exe` plus its sibling `app/` runtime folder when that portable runtime is present, and falls back to the in-repo Node path during ordinary development.
 
 ## Near-term direction
 

@@ -1,0 +1,12 @@
+{
+  "id": "xananode.mobile:source/repository-xananode-mobile",
+  "title": "XanaNode Mobile Repository",
+  "type": "source",
+  "subtype": "git_repository",
+  "importance": 5,
+  "summary": "Public Git repository for the XanaNode Mobile reference implementation.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile",
+  "repository": "kingc95/XanaNode-Mobile",
+  "rights_status": "external",
+  "relationships": []
+}

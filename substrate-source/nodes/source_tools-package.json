@@ -1,0 +1,26 @@
+{
+  "id": "xananode.mobile:source/artifact-tools-package",
+  "title": "Tools / Package",
+  "type": "source",
+  "subtype": "reference_code",
+  "importance": 4,
+  "summary": "tools/package.json is preserved as a raw Mobile source artifact in the XanaNode Mobile substrate.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/tools/package.json",
+  "artifact_path": "tools/package.json",
+  "asset_path": "assets/raw/repository/tools/package.json",
+  "asset_role": "repository_source",
+  "media_type": "document",
+  "mime_type": "application/json",
+  "rights_status": "Apache-2.0",
+  "content_id": "sha256:0a82ae8cd6b9ddd3de093d3c13c714e8cb4cd8bb19974d06a1b4ca450c9f423a",
+  "content": "{\n  \"name\": \"xananode-mobile-tools\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"validate-workspace\": \"node ./validate-mobile-workspace.mjs\"\n  },\n  \"dependencies\": {\n    \"@xananode/core\": \"file:../../XanaNode-Core-SDK\",\n    \"@xananode/workspace\": \"file:../../XanaNode-Workspace\"\n  }\n}\n",
+  "source_snapshot": {
+    "captured_at": "2026-06-25T14:22:34.827Z",
+    "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/tools/package.json",
+    "method": "archive",
+    "content_id": "sha256:0a82ae8cd6b9ddd3de093d3c13c714e8cb4cd8bb19974d06a1b4ca450c9f423a",
+    "rights_status": "Apache-2.0",
+    "tool": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "relationships": []
+}

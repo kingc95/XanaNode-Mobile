@@ -1,0 +1,25 @@
+{
+  "id": "xananode.mobile:media/artifact-app-src-main-res-drawable-xananode-launcher",
+  "title": "App / Src / Main / Res / Drawable / Xananode Launcher",
+  "type": "media",
+  "subtype": "mobile_app_asset",
+  "importance": 4,
+  "summary": "app/src/main/res/drawable/xananode_launcher.png is preserved as a mobile application asset in the XanaNode Mobile substrate.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/drawable/xananode_launcher.png",
+  "artifact_path": "app/src/main/res/drawable/xananode_launcher.png",
+  "asset_path": "assets/raw/repository/app/src/main/res/drawable/xananode_launcher.png",
+  "asset_role": "repository_source",
+  "media_type": "image",
+  "mime_type": "image/png",
+  "rights_status": "Apache-2.0",
+  "content_id": "sha256:ff2ed35182f3e09a1c13fe6a8a1a0d5a78ba7a94f8fed8fed684c4d593379406",
+  "source_snapshot": {
+    "captured_at": "2026-06-25T14:22:34.827Z",
+    "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/drawable/xananode_launcher.png",
+    "method": "archive",
+    "content_id": "sha256:ff2ed35182f3e09a1c13fe6a8a1a0d5a78ba7a94f8fed8fed684c4d593379406",
+    "rights_status": "Apache-2.0",
+    "tool": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "relationships": []
+}

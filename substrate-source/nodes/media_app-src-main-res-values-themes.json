@@ -1,0 +1,26 @@
+{
+  "id": "xananode.mobile:media/artifact-app-src-main-res-values-themes",
+  "title": "App / Src / Main / Res / Values / Themes",
+  "type": "media",
+  "subtype": "mobile_app_asset",
+  "importance": 4,
+  "summary": "app/src/main/res/values/themes.xml is preserved as a mobile application asset in the XanaNode Mobile substrate.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/values/themes.xml",
+  "artifact_path": "app/src/main/res/values/themes.xml",
+  "asset_path": "assets/raw/repository/app/src/main/res/values/themes.xml",
+  "asset_role": "repository_source",
+  "media_type": "document",
+  "mime_type": "application/xml",
+  "rights_status": "Apache-2.0",
+  "content_id": "sha256:dfed832227275863fbddb914474c65f103241127318b1da9780d4bc3adaf0578",
+  "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <style name=\"Theme.XanaNodeMobile\" parent=\"@android:style/Theme.DeviceDefault.NoActionBar\">\n        <item name=\"android:windowBackground\">#0B1220</item>\n        <item name=\"android:statusBarColor\">#0B1220</item>\n        <item name=\"android:navigationBarColor\">#0B1220</item>\n        <item name=\"android:windowLightStatusBar\">false</item>\n        <item name=\"android:windowLightNavigationBar\">false</item>\n    </style>\n</resources>\n",
+  "source_snapshot": {
+    "captured_at": "2026-06-25T14:22:34.827Z",
+    "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/values/themes.xml",
+    "method": "archive",
+    "content_id": "sha256:dfed832227275863fbddb914474c65f103241127318b1da9780d4bc3adaf0578",
+    "rights_status": "Apache-2.0",
+    "tool": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "relationships": []
+}

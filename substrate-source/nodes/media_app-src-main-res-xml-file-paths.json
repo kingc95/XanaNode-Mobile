@@ -1,0 +1,26 @@
+{
+  "id": "xananode.mobile:media/artifact-app-src-main-res-xml-file-paths",
+  "title": "App / Src / Main / Res / Xml / File Paths",
+  "type": "media",
+  "subtype": "mobile_app_asset",
+  "importance": 4,
+  "summary": "app/src/main/res/xml/file_paths.xml is preserved as a mobile application asset in the XanaNode Mobile substrate.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/xml/file_paths.xml",
+  "artifact_path": "app/src/main/res/xml/file_paths.xml",
+  "asset_path": "assets/raw/repository/app/src/main/res/xml/file_paths.xml",
+  "asset_role": "repository_source",
+  "media_type": "document",
+  "mime_type": "application/xml",
+  "rights_status": "Apache-2.0",
+  "content_id": "sha256:2200a3e783f94e77072ca769098b795028d18e93709938b3aaf3538cbb646b0a",
+  "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<paths xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <external-files-path\n        name=\"captures\"\n        path=\".\" />\n    <files-path\n        name=\"internal\"\n        path=\".\" />\n</paths>\n",
+  "source_snapshot": {
+    "captured_at": "2026-06-25T14:22:34.827Z",
+    "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/xml/file_paths.xml",
+    "method": "archive",
+    "content_id": "sha256:2200a3e783f94e77072ca769098b795028d18e93709938b3aaf3538cbb646b0a",
+    "rights_status": "Apache-2.0",
+    "tool": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "relationships": []
+}

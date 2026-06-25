@@ -1,0 +1,10 @@
+{
+  "id": "xananode.mobile:technology/xananode-mobile-android-app",
+  "title": "XanaNode Mobile Android App",
+  "type": "technology",
+  "subtype": "mobile_application",
+  "importance": 4,
+  "summary": "The Android application surface used for capture, quick metadata, local substrate editing, and portable export.",
+  "software_version": "0.1.0",
+  "relationships": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "xananode.mobile",
+  "name": "XanaNode Mobile Substrate",
+  "version": "0.1.0",
+  "namespace": "xananode.mobile",
+  "description": "A substrate source built directly from the XanaNode Mobile repository, preserving the Android companion app, Compose screens, intake flows, mobile assets, verifier bridge scripts, and raw project documents as first-class XanaNode records.",
+  "schema_version": "xananode-core@0.5.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingc95/XanaNode-Mobile.git",
+    "default_branch": "main"
+  },
+  "imports": [
+    "xananode.workspace"
+  ],
+  "build_metadata": {
+    "built_at": "2026-06-25T14:22:34.827Z",
+    "git_commit": "5c38e0d2bc2a955cb809991708bb533ed8e314aa",
+    "git_branch": "main",
+    "built_by": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "sharing": {
+    "default_shareable": true,
+    "rules": [
+      {
+        "selector": {
+          "namespace": "xananode.mobile"
+        },
+        "shareable": true,
+        "scope": "public",
+        "reason": "The Mobile substrate is intended to be federated as a public implementation source."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "xananode.mobile:project/xananode-mobile",
+  "title": "XanaNode Mobile",
+  "type": "project",
+  "subtype": "mobile_companion_app",
+  "importance": 5,
+  "summary": "The Android companion app for capturing, editing, opening, exporting, and carrying XanaNode substrates on a phone.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile",
+  "repository": "kingc95/XanaNode-Mobile",
+  "software_version": "0.1.0",
+  "relationships": []
+}

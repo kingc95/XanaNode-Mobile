@@ -1,0 +1,26 @@
+{
+  "id": "xananode.mobile:source/artifact-gradle",
+  "title": "Gradle",
+  "type": "source",
+  "subtype": "project_document",
+  "importance": 3,
+  "summary": "gradle.properties is preserved as a raw Mobile source artifact in the XanaNode Mobile substrate.",
+  "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/gradle.properties",
+  "artifact_path": "gradle.properties",
+  "asset_path": "assets/raw/repository/gradle.properties",
+  "asset_role": "repository_source",
+  "media_type": "document",
+  "mime_type": "text/plain",
+  "rights_status": "Apache-2.0",
+  "content_id": "sha256:37045791cf7c67c51de8431acce0e6e974aa8c2fcd4f44d1ad48b58031ecb7b5",
+  "content": "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\nkotlin.code.style=official\norg.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8\n\n",
+  "source_snapshot": {
+    "captured_at": "2026-06-25T14:22:34.827Z",
+    "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/gradle.properties",
+    "method": "archive",
+    "content_id": "sha256:37045791cf7c67c51de8431acce0e6e974aa8c2fcd4f44d1ad48b58031ecb7b5",
+    "rights_status": "Apache-2.0",
+    "tool": "xananode-mobile/tools/build-substrate-source.mjs"
+  },
+  "relationships": []
+}
