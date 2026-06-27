@@ -15,7 +15,7 @@
   "content_id": "sha256:2f45c36a0b723f51118f68745ec4336043d0156581de3699729471d281252186",
   "content": "plugins {\n    id(\"com.android.application\") version \"8.5.2\" apply false\n    id(\"org.jetbrains.kotlin.android\") version \"1.9.24\" apply false\n}\n\n",
   "source_snapshot": {
-    "captured_at": "2026-06-27T07:05:44.386Z",
+    "captured_at": "2026-06-27T16:35:32.292Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/build.gradle.kts",
     "method": "archive",
     "content_id": "sha256:2f45c36a0b723f51118f68745ec4336043d0156581de3699729471d281252186",

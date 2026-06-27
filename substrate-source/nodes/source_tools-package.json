@@ -15,7 +15,7 @@
   "content_id": "sha256:0a82ae8cd6b9ddd3de093d3c13c714e8cb4cd8bb19974d06a1b4ca450c9f423a",
   "content": "{\n  \"name\": \"xananode-mobile-tools\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"validate-workspace\": \"node ./validate-mobile-workspace.mjs\"\n  },\n  \"dependencies\": {\n    \"@xananode/core\": \"file:../../XanaNode-Core-SDK\",\n    \"@xananode/workspace\": \"file:../../XanaNode-Workspace\"\n  }\n}\n",
   "source_snapshot": {
-    "captured_at": "2026-06-27T07:05:44.386Z",
+    "captured_at": "2026-06-27T16:35:32.292Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/tools/package.json",
     "method": "archive",
     "content_id": "sha256:0a82ae8cd6b9ddd3de093d3c13c714e8cb4cd8bb19974d06a1b4ca450c9f423a",

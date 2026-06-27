@@ -15,7 +15,7 @@
   "content_id": "sha256:66217774fbc96d321326510347749bbbc6c258c1420e9485090e7cb0f9c128d5",
   "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <color name=\"xananode_launcher_bg\">#070B10</color>\n</resources>\n",
   "source_snapshot": {
-    "captured_at": "2026-06-27T07:05:44.386Z",
+    "captured_at": "2026-06-27T16:35:32.292Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/values/colors.xml",
     "method": "archive",
     "content_id": "sha256:66217774fbc96d321326510347749bbbc6c258c1420e9485090e7cb0f9c128d5",
