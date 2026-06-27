@@ -15,7 +15,7 @@
   "content_id": "sha256:c90d7697ab548b70e1405763436e531a1d29e28eb87ba3f2c47e72494f690282",
   "content": "*.iml\n.gradle/\n.idea/\nbuild/\ncaptures/\nlocal.properties\n.externalNativeBuild/\n.cxx/\n**/build/\n**/out/\n*.apk\n*.aab\n*.keystore\n*.jks\n*.log\napp-sample-workspace/\n",
   "source_snapshot": {
-    "captured_at": "2026-06-25T14:24:42.948Z",
+    "captured_at": "2026-06-27T07:05:44.386Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/.gitignore",
     "method": "archive",
     "content_id": "sha256:c90d7697ab548b70e1405763436e531a1d29e28eb87ba3f2c47e72494f690282",

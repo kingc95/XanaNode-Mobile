@@ -14,8 +14,8 @@
     "xananode.workspace"
   ],
   "build_metadata": {
-    "built_at": "2026-06-25T14:24:42.948Z",
-    "git_commit": "1a3f5df8bb25e3b45438f0bf6053441de7e340ba",
+    "built_at": "2026-06-27T07:05:44.386Z",
+    "git_commit": "25de2087c56b05c8d4fa7a809b4ee85fd52deb32",
     "git_branch": "main",
     "built_by": "xananode-mobile/tools/build-substrate-source.mjs"
   },

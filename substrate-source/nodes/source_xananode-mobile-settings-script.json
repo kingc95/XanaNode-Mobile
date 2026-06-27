@@ -15,7 +15,7 @@
   "content_id": "sha256:66d662f842c1c18c0acfe7408f5255ca0cccce14b1c4751b3a86e9d027998a62",
   "content": "pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\n\ndependencyResolutionManagement {\n    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n    repositories {\n        google()\n        mavenCentral()\n    }\n}\n\nrootProject.name = \"XanaNode-Mobile\"\ninclude(\":app\")\n",
   "source_snapshot": {
-    "captured_at": "2026-06-25T14:24:42.948Z",
+    "captured_at": "2026-06-27T07:05:44.386Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/settings.gradle.kts",
     "method": "archive",
     "content_id": "sha256:66d662f842c1c18c0acfe7408f5255ca0cccce14b1c4751b3a86e9d027998a62",
