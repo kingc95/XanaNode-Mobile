@@ -15,7 +15,21 @@ data class ProtocolNodeTypeDef(
     val type: String,
     val label: String,
     val purpose: String,
-    val allowedSubtypes: List<String>
+    val allowedSubtypes: List<String>,
+    val editableFields: List<ProtocolEditableFieldDef> = emptyList()
+)
+
+data class ProtocolEditableFieldDef(
+    val key: String,
+    val label: String,
+    val help: String,
+    val valueKind: String = "string",
+    val options: List<ProtocolEditableFieldOption> = emptyList()
+)
+
+data class ProtocolEditableFieldOption(
+    val value: String,
+    val label: String
 )
 
 fun loadMobileBootstrapAssets(context: Context): MobileBootstrapAssets {
@@ -65,12 +79,46 @@ fun loadCanonicalNodeTypes(context: Context): List<ProtocolNodeTypeDef> {
                         }
                     }
                 }
+                val editableArray = entry.optJSONArray("editable_fields")
+                val editableFields = buildList {
+                    if (editableArray != null) {
+                        for (fieldIndex in 0 until editableArray.length()) {
+                            val field = editableArray.getJSONObject(fieldIndex)
+                            add(
+                                ProtocolEditableFieldDef(
+                                    key = field.getString("key"),
+                                    label = field.optString("label", field.getString("key")),
+                                    help = field.optString("help", ""),
+                                    valueKind = field.optString("value_kind", "string"),
+                                    options = buildList {
+                                        val optionsArray = field.optJSONArray("options")
+                                        if (optionsArray != null) {
+                                            for (optionIndex in 0 until optionsArray.length()) {
+                                                val optionValue = optionsArray.get(optionIndex)
+                                                when (optionValue) {
+                                                    is String -> add(ProtocolEditableFieldOption(optionValue, optionValue))
+                                                    is JSONObject -> add(
+                                                        ProtocolEditableFieldOption(
+                                                            value = optionValue.optString("value", ""),
+                                                            label = optionValue.optString("label", optionValue.optString("value", ""))
+                                                        )
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                )
+                            )
+                        }
+                    }
+                }
                 add(
                     ProtocolNodeTypeDef(
                         type = entry.getString("type"),
                         label = entry.optString("label", entry.getString("type")),
                         purpose = entry.optString("purpose", ""),
-                        allowedSubtypes = subtypes
+                        allowedSubtypes = subtypes,
+                        editableFields = editableFields
                     )
                 )
             }

@@ -15,7 +15,7 @@
   "content_id": "sha256:2626f74bebcf657f74ff63236fe0e824c3c2e1d196c1eb3412c2b78bd975b8ee",
   "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <background android:drawable=\"@color/xananode_launcher_bg\" />\n    <foreground android:drawable=\"@drawable/ic_launcher_foreground\" />\n</adaptive-icon>\n",
   "source_snapshot": {
-    "captured_at": "2026-06-27T16:35:32.292Z",
+    "captured_at": "2026-06-30T05:09:29.991Z",
     "source_url": "https://github.com/kingc95/XanaNode-Mobile/blob/main/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
     "method": "archive",
     "content_id": "sha256:2626f74bebcf657f74ff63236fe0e824c3c2e1d196c1eb3412c2b78bd975b8ee",

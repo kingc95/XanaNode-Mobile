@@ -105,6 +105,7 @@ private data class EditorState(
     val title: String = "",
     val type: String = "observation",
     val subtype: String = "",
+    val extraFields: Map<String, String> = emptyMap(),
     val summary: String = "",
     val body: String = "",
     val sourceUrl: String = "",
@@ -179,6 +180,7 @@ fun XanaNodeMobileApp(repository: SubstrateRepository) {
             title = node.title,
             type = node.type,
             subtype = node.subtype.orEmpty(),
+            extraFields = node.extraFields.mapValues { formatMobileFieldValue(it.value) },
             summary = node.summary,
             body = node.body,
             sourceUrl = node.sourceUrl.orEmpty(),
@@ -762,6 +764,7 @@ fun XanaNodeMobileApp(repository: SubstrateRepository) {
                             if (workspace != null) {
                                 scope.launch(Dispatchers.IO) {
                                     runCatching {
+                                        val selectedTypeDef = nodeTypeRegistry.firstOrNull { it.type == editor.type }
                                         repository.saveNode(
                                             workspace.summary.key,
                                             MobileNode(
@@ -777,6 +780,10 @@ fun XanaNodeMobileApp(repository: SubstrateRepository) {
                                                 mediaType = editor.mimeType.takeIf { it.isNotBlank() }?.let { repositoryMediaKind(it) },
                                                 assetRole = editor.assetPath.takeIf { it.isNotBlank() }?.let { "captured_media" },
                                                 draftOnly = editor.draftOnly,
+                                                extraFields = parseMobileExtraFields(
+                                                    editor.extraFields,
+                                                    selectedTypeDef?.editableFields.orEmpty()
+                                                ),
                                                 intakeAnalysis = editor.intakeAnalysis
                                             )
                                         )
@@ -1247,12 +1254,15 @@ private fun EditorPane(
     onDuplicate: () -> Unit,
     onDelete: () -> Unit
 ) {
+    var customFieldKey by remember(editor.nodeId, editor.type) { mutableStateOf("") }
+    var customFieldValue by remember(editor.nodeId, editor.type) { mutableStateOf("") }
     val selectedTypeDef = nodeTypeRegistry.firstOrNull { it.type == editor.type }
         ?: ProtocolNodeTypeDef(
             type = editor.type.ifBlank { "observation" },
             label = editor.type.ifBlank { "Observation" },
             purpose = "Current node type.",
-            allowedSubtypes = emptyList()
+            allowedSubtypes = emptyList(),
+            editableFields = emptyList()
         )
     val subtypeChoices = selectedTypeDef.allowedSubtypes
     LazyColumn(
@@ -1319,7 +1329,10 @@ private fun EditorPane(
                     onChange(
                         editor.copy(
                             type = typeDef.type,
-                            subtype = editor.subtype.takeIf { it in typeDef.allowedSubtypes }.orEmpty()
+                            subtype = editor.subtype.takeIf { it in typeDef.allowedSubtypes }.orEmpty(),
+                            extraFields = editor.extraFields.filterKeys { key ->
+                                typeDef.editableFields.any { it.key == key } || key !in selectedTypeDef.editableFields.map { it.key }.toSet()
+                            }
                         )
                     )
                 }
@@ -1345,6 +1358,141 @@ private fun EditorPane(
                     label = { Text("Subtype") },
                     readOnly = true
                 )
+            }
+        }
+        items(selectedTypeDef.editableFields, key = { "field-${it.key}" }) { field ->
+            val currentValue = editor.extraFields[field.key].orEmpty()
+            when (field.valueKind) {
+                "boolean" -> {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = currentValue == "true",
+                            onCheckedChange = { checked ->
+                                val nextFields = editor.extraFields.toMutableMap()
+                                if (checked) nextFields[field.key] = "true" else nextFields.remove(field.key)
+                                onChange(editor.copy(extraFields = nextFields))
+                            }
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(field.label, fontWeight = FontWeight.SemiBold)
+                            if (field.help.isNotBlank()) {
+                                Text(field.help, color = Color(0xFFC6D4E6), style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+                "enum" -> {
+                    RegistryChoiceField(
+                        label = field.label,
+                        value = field.options.firstOrNull { it.value == currentValue }?.label ?: currentValue.ifBlank { "None" },
+                        supportingText = field.help,
+                        options = listOf(ProtocolEditableFieldOption("", "None")) + field.options,
+                        optionKey = { if (it.value.isBlank()) "none" else it.value },
+                        optionLabel = { it.label },
+                        optionDescription = { null },
+                        onSelected = { option ->
+                            val nextFields = editor.extraFields.toMutableMap()
+                            if (option.value.isBlank()) nextFields.remove(field.key) else nextFields[field.key] = option.value
+                            onChange(editor.copy(extraFields = nextFields))
+                        }
+                    )
+                }
+                else -> {
+                    OutlinedTextField(
+                        value = currentValue,
+                        onValueChange = { nextValue ->
+                            val nextFields = editor.extraFields.toMutableMap()
+                            if (nextValue.isBlank()) nextFields.remove(field.key) else nextFields[field.key] = nextValue
+                            onChange(editor.copy(extraFields = nextFields))
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text(field.label) },
+                        supportingText = {
+                            if (field.help.isNotBlank()) {
+                                Text(field.help)
+                            }
+                        },
+                        placeholder = {
+                            if (field.valueKind == "string_list") Text("comma, separated, values")
+                        }
+                    )
+                }
+            }
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF101823))) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Custom fields", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "Add protocol-safe extra properties when this node needs details the standard fields do not cover yet.",
+                        color = Color(0xFFC6D4E6),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    OutlinedTextField(
+                        value = customFieldKey,
+                        onValueChange = { customFieldKey = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Field name") }
+                    )
+                    OutlinedTextField(
+                        value = customFieldValue,
+                        onValueChange = { customFieldValue = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Field value") }
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(
+                            onClick = {
+                                val key = customFieldKey.trim()
+                                if (key.isNotBlank()) {
+                                    val nextFields = editor.extraFields.toMutableMap()
+                                    nextFields[key] = customFieldValue
+                                    onChange(editor.copy(extraFields = nextFields))
+                                    customFieldKey = ""
+                                    customFieldValue = ""
+                                }
+                            },
+                            enabled = customFieldKey.isNotBlank()
+                        ) {
+                            Text("Add field")
+                        }
+                    }
+                    editor.extraFields
+                        .filterKeys { key -> selectedTypeDef.editableFields.none { it.key == key } }
+                        .toSortedMap()
+                        .forEach { (key, value) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(key, fontWeight = FontWeight.SemiBold)
+                                    TextButton(onClick = {
+                                        val nextFields = editor.extraFields.toMutableMap()
+                                        nextFields.remove(key)
+                                        onChange(editor.copy(extraFields = nextFields))
+                                    }) {
+                                        Text("Remove")
+                                    }
+                                }
+                                OutlinedTextField(
+                                    value = value,
+                                    onValueChange = { nextValue ->
+                                        val nextFields = editor.extraFields.toMutableMap()
+                                        if (nextValue.isBlank()) nextFields.remove(key) else nextFields[key] = nextValue
+                                        onChange(editor.copy(extraFields = nextFields))
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    label = { Text(key) }
+                                )
+                            }
+                        }
+                }
             }
         }
         if (editor.sourceUrl.isNotBlank()) {
@@ -1545,6 +1693,9 @@ private fun NodeDetailPane(
             if (node.mimeType?.isNotBlank() == true) {
                 item { MetadataField("MIME type", node.mimeType) }
             }
+            node.extraFields.toSortedMap().forEach { (key, value) ->
+                item { MetadataField(key.replace('_', ' '), formatMobileFieldValue(value)) }
+            }
             if (imageBitmap != null) {
                 item {
                     Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF101823))) {
@@ -1741,6 +1892,38 @@ private fun repositoryMediaKind(mimeType: String): String = when {
     mimeType.startsWith("video/") -> "video"
     mimeType.startsWith("text/") -> "text"
     else -> "file"
+}
+
+private fun formatMobileFieldValue(value: Any?): String = when (value) {
+    null -> ""
+    is List<*> -> value.joinToString(", ") { it?.toString().orEmpty() }
+    else -> value.toString()
+}
+
+private fun parseMobileExtraFields(
+    fields: Map<String, String>,
+    definitions: List<ProtocolEditableFieldDef> = emptyList()
+): Map<String, Any?> {
+    val byKey = definitions.associateBy { it.key }
+    return fields.mapValues { (key, value) ->
+        val definition = byKey[key]
+        when (definition?.valueKind) {
+            "boolean" -> value.equals("true", ignoreCase = true)
+            "string_list", "list" -> value.split(",").mapNotNull { item ->
+                item.trim().takeIf { it.isNotBlank() }
+            }
+            else -> {
+                val trimmed = value.trim()
+                if (definition == null && trimmed.contains(",")) {
+                    trimmed.split(",").mapNotNull { item ->
+                        item.trim().takeIf { it.isNotBlank() }
+                    }
+                } else {
+                    value
+                }
+            }
+        }
+    }
 }
 
 @Composable

@@ -53,6 +53,7 @@ data class MobileNode(
     val capturedVia: String = "xananode-mobile",
     val reviewStatus: String = "draft",
     val trailNodes: List<String> = emptyList(),
+    val extraFields: Map<String, Any?> = emptyMap(),
     val relationships: List<MobileRelationship> = emptyList(),
     val sourceFile: String? = null,
     val intakeAnalysis: MobileIntakeAnalysis? = null
@@ -133,6 +134,11 @@ fun encodeFrontMatter(node: MobileNode, namespace: String): String {
     node.mimeType?.takeIf { it.isNotBlank() }?.let { frontMatter["mime_type"] = it }
     if (node.additionalSubtypes.isNotEmpty()) frontMatter["subtypes"] = node.additionalSubtypes
     if (node.trailNodes.isNotEmpty()) frontMatter["nodes"] = node.trailNodes
+    node.extraFields.forEach { (key, value) ->
+        if (key.isNotBlank() && value != null) {
+            frontMatter[key] = value
+        }
+    }
     if (node.relationships.isNotEmpty()) {
         frontMatter["relationships"] = node.relationships.map {
             linkedMapOf(
@@ -369,6 +375,9 @@ fun nodeFromMarkdown(raw: String, relativePath: String, namespace: String): Mobi
             summary = map["summary"]?.toString()
         )
     }.orEmpty()
+    val extraFields = data.filterKeys { key ->
+        key !in RESERVED_NODE_KEYS
+    }
     return MobileNode(
         id = localId,
         title = title,
@@ -390,6 +399,7 @@ fun nodeFromMarkdown(raw: String, relativePath: String, namespace: String): Mobi
         capturedVia = data["captured_via"]?.toString() ?: "xananode-mobile",
         reviewStatus = data["review_status"]?.toString() ?: "draft",
         trailNodes = (data["nodes"] as? List<*>)?.map { it.toString() }.orEmpty(),
+        extraFields = extraFields,
         relationships = relationships,
         sourceFile = relativePath,
         intakeAnalysis = parseIntakeAnalysis(data["intake_analysis"])
@@ -423,6 +433,9 @@ fun nodeFromProtocolJson(
     val additionalSubtypes = (data["subtypes"] as? List<*>)?.map { it.toString() }.orEmpty()
     val subtype = data["subtype"]?.toString()?.takeIf { it.isNotBlank() }
         ?: additionalSubtypes.firstOrNull()
+    val extraFields = data.filterKeys { key ->
+        key !in RESERVED_NODE_KEYS
+    }
 
     return MobileNode(
         id = localId,
@@ -448,6 +461,7 @@ fun nodeFromProtocolJson(
         capturedVia = data["captured_via"]?.toString() ?: "xananode-import",
         reviewStatus = data["review_status"]?.toString() ?: "ready",
         trailNodes = trailNodes,
+        extraFields = extraFields,
         relationships = if (relationshipsOverride.isNotEmpty()) relationshipsOverride else inlineRelationships,
         sourceFile = sourceFile,
         intakeAnalysis = parseIntakeAnalysis(data["intake_analysis"])
@@ -458,3 +472,30 @@ fun localIdFromProtocolId(protocolId: String, title: String, type: String): Stri
     val tail = protocolId.substringAfterLast('/').substringBefore('@').ifBlank { title }
     return deriveNodeId(tail, title, type)
 }
+
+private val RESERVED_NODE_KEYS = setOf(
+    "id",
+    "protocol_id",
+    "title",
+    "type",
+    "subtype",
+    "subtypes",
+    "summary",
+    "body",
+    "content",
+    "source_url",
+    "asset_path",
+    "asset_role",
+    "media_type",
+    "mime_type",
+    "draft",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "captured_via",
+    "review_status",
+    "nodes",
+    "trail_nodes",
+    "relationships",
+    "intake_analysis"
+)
